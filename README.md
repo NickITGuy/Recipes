@@ -25,6 +25,14 @@ npm run build
 npm run preview
 ```
 
+## Cloudflare Workers
+
+The production Worker is `recipes` at [recipes.zapmaster14.com](https://recipes.zapmaster14.com/). The Vite plugin builds the TanStack Start server and static files together. The custom domain is configured in `cloudflare.config.ts`.
+
+Cloudflare Workers Builds watches `main` in `NickITGuy/Recipes`. Each push runs `npm run typecheck && npm run build`. If both pass, `npm run deploy -- --prebuilt` publishes that build. The production trigger and its credentials are managed in Cloudflare.
+
+For a manual deployment from an authenticated checkout, run `npm run deploy`. Use `npx cf auth login` first if the CLI is signed out. To check the build without publishing, run `npm run deploy -- --dry-run`.
+
 ## Data and assets
 
 The catalog is generated from [misode/mcmeta](https://github.com/misode/mcmeta/tree/26.4-data-json/data/minecraft/recipe). Item names and icons come from [minecraft-textures](https://github.com/destruc7i0n/minecraft-textures). The npm prepare script copies icons to `public/items`. The app serves all icons, fonts and recipe data locally.

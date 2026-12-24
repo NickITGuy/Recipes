@@ -2,4 +2,5 @@ src/data/
 src/routeTree.gen.ts
 dist/
 .tanstack/
+.cloudflare/
 package-lock.json

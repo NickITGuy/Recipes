@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
+    "deploy": "cf deploy",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "prepare": "node scripts/icons.mjs",
@@ -21,11 +22,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.4.0",
     "fflate": "^0.8.4",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",

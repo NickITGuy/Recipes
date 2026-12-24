@@ -2,6 +2,8 @@ node_modules/
 dist/
 .output/
 .tanstack/
+.cloudflare/
+.dev.vars*
 public/items/
 .env*
 !.env.example
