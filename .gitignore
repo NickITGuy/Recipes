@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+public/items/
+.env*
+!.env.example
+*.log

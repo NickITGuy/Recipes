@@ -1,0 +1,575 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/jersey-10/latin.css";
+
+:root {
+  color-scheme: dark;
+  --green: #96e46d;
+  --muted: #a6a6a6;
+  --line: #262626;
+  --pixel: "Jersey 10", monospace;
+}
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+  font-family: "Geist Variable", sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  color: #666;
+}
+button:focus-visible,
+a:focus-visible,
+.choice:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+.wrap {
+  width: min(960px, 90%);
+  margin-inline: auto;
+}
+.landing {
+  margin-block: auto;
+}
+.landing .popular {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.landing + .landscape {
+  flex: none;
+}
+.landing .results {
+  max-height: min(390px, 42svh);
+}
+.accent,
+a:hover,
+button:where(:enabled):hover {
+  color: var(--green);
+}
+.item {
+  image-rendering: pixelated;
+  flex: none;
+  object-fit: contain;
+}
+header {
+  border-bottom: 1px solid #202020;
+}
+header .wrap {
+  height: 82px;
+}
+.brand {
+  gap: 11px;
+  font: 40px/1 var(--pixel);
+  letter-spacing: 0.3px;
+}
+.brand:hover {
+  color: white;
+}
+.version {
+  font-size: 14px;
+  color: var(--muted);
+  border-right: 1px solid #363636;
+  padding-right: 24px;
+}
+.saved-button {
+  font-size: 15px;
+  font-weight: 500;
+  height: 42px;
+}
+.search {
+  height: 62px;
+  margin: 36px 0 40px;
+  border-radius: 8px;
+  border: 1px solid #393939;
+  background: #111;
+  color: #adadad;
+  padding: 0 20px;
+  gap: 14px;
+}
+.search:focus-within {
+  border-color: var(--green);
+}
+.search:focus-within kbd {
+  display: none;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  outline: 0;
+  color: white;
+  font-size: 18px;
+}
+.search input::placeholder {
+  color: #929292;
+}
+.search kbd {
+  display: grid;
+  place-items: center;
+  border: 1px solid #444;
+  background: #1c1c1c;
+  border-radius: 5px;
+  font: 15px monospace;
+  width: 25px;
+  height: 26px;
+}
+.popup {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 8px);
+  border-radius: 8px;
+  border: 1px solid #373737;
+  padding: 6px;
+  background: #101010;
+  box-shadow: 0 12px 40px #000c;
+  max-height: min(390px, 55svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #424242 transparent;
+}
+.results {
+  left: 0;
+}
+.saved {
+  width: min(310px, 90vw);
+}
+.popup :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 13px;
+  color: white;
+  border-radius: 4px;
+  width: 100%;
+  text-align: left;
+}
+.results button {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 32px;
+}
+.results button[aria-selected="true"],
+.saved a:hover {
+  background: #252525;
+  color: var(--green);
+}
+.popup p {
+  padding: 16px;
+  color: #ccc;
+  font-size: 15px;
+}
+.title-row {
+  gap: 18px;
+  margin-bottom: 28px;
+}
+h1,
+h2 {
+  font: normal 52px/0.97 var(--pixel);
+  letter-spacing: 0.25px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+.method {
+  font-size: 14px;
+  color: #b5b5b5;
+  margin-top: 6px;
+}
+.actions button,
+.popular button,
+.stepper,
+.variants a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c0c0c;
+  border: 1px solid #343434;
+  border-radius: 6px;
+}
+.actions button {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 0 15px;
+  height: 40px;
+}
+.actions .save {
+  color: #102105;
+  background: var(--green);
+  border-color: var(--green);
+}
+.actions .save:hover {
+  background: #b0fa87;
+  color: #102105;
+}
+.actions .save[aria-pressed="true"] {
+  background: #14250e;
+  color: var(--green);
+  border-color: #365824;
+}
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 6%;
+}
+.board {
+  container-type: inline-size;
+  position: relative;
+}
+.workbench {
+  --unit: 1cqw;
+  --edge: 0.88cqw;
+  --slot: calc(16 * var(--unit));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60cqw;
+  padding-inline: 6cqw;
+  background: #c6c6c6;
+  box-shadow:
+    inset var(--edge) var(--edge) white,
+    inset calc(-1 * var(--edge)) calc(-1 * var(--edge)) #555;
+}
+.workbench > svg {
+  width: 14cqw;
+  color: #858585;
+}
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #8b8b8b;
+  width: var(--slot);
+  height: var(--slot);
+  box-shadow:
+    inset var(--edge) var(--edge) #373737,
+    inset calc(-1 * var(--edge)) calc(-1 * var(--edge)) white;
+}
+button.slot {
+  cursor: help;
+}
+:is(button, a).slot:is(:hover, :focus-visible) {
+  background-color: #b5b5b5;
+  outline-offset: -4px;
+}
+.slot img {
+  width: 87%;
+  max-width: none;
+}
+.output .slot {
+  width: 23cqw;
+  height: 23cqw;
+}
+.output .item {
+  width: 74%;
+}
+.stack {
+  position: absolute;
+  right: 1cqw;
+  bottom: 0.4cqw;
+  color: #fff;
+  font: 9cqw/1 var(--pixel);
+  text-shadow: 0.6cqw 0.6cqw #333;
+}
+.tooltip {
+  position: absolute;
+  z-index: 3;
+  bottom: 90%;
+  left: 60%;
+  display: none;
+  width: max-content;
+  max-width: min(44vw, 250px);
+  padding: 5px 10px 6px;
+  background: #120313f7;
+  color: white;
+  border: 2px solid #39118c;
+  box-shadow: 0 0 0 2px #100312;
+  font: 23px/1 var(--pixel);
+  letter-spacing: 0.4px;
+  text-shadow: 2px 2px #444;
+  pointer-events: none;
+}
+.slot:is(:hover, :focus-visible) .tooltip {
+  display: block;
+}
+.output .tooltip {
+  right: 40%;
+  left: auto;
+}
+.variants {
+  color: #bbb;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.variants a {
+  width: 30px;
+  height: 30px;
+}
+.ingredient-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.stepper {
+  overflow: hidden;
+}
+.stepper button,
+.stepper output {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.stepper output {
+  border-inline: 1px solid #303030;
+  font-variant-numeric: tabular-nums;
+}
+.stepper button:focus-visible {
+  outline-offset: -2px;
+}
+.ingredients li {
+  min-height: 73px;
+  gap: 16px;
+  font-weight: 500;
+  font-size: 17px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+}
+.ingredients p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.amount {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.amount span {
+  color: #999;
+  font-size: 16px;
+  font-weight: 400;
+}
+.choice {
+  color: #bbb;
+  margin-left: -14px;
+  padding: 8px;
+}
+.choice:hover {
+  color: var(--green);
+}
+.choice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.popular {
+  margin: 46px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.popular button {
+  width: 34px;
+  height: 34px;
+}
+.popular-list {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 26px -12px 0;
+}
+.popular-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.popular-list a:hover img {
+  transform: translateY(-3px);
+}
+.landscape {
+  flex: 1;
+  min-height: clamp(108px, 10vw, 170px);
+  margin-top: 26px;
+  background: url("/forest.svg") bottom center / max(100%, 1000px) clamp(108px, 10vw, 170px)
+    no-repeat;
+}
+@media (pointer: coarse) {
+  .slot:focus .tooltip {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  .recipe-layout {
+    gap: 4%;
+  }
+  .ingredients li {
+    min-height: 60px;
+    font-size: 16px;
+    gap: 12px;
+  }
+  .ingredients img {
+    width: 35px;
+  }
+  .popular-list {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .popular-list a:nth-child(n + 7) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: min(500px, 90%);
+  }
+  header .wrap {
+    height: 66px;
+  }
+  .brand {
+    font-size: 34px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  .version,
+  .search kbd {
+    display: none;
+  }
+  .search {
+    height: 52px;
+    padding-inline: 15px;
+    gap: 10px;
+    margin: 24px auto 28px;
+  }
+  .search input {
+    font-size: 16px;
+  }
+  .search svg {
+    width: 20px;
+  }
+  .title-row {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .title-row > img {
+    width: 48px;
+  }
+  h1 {
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
+  h2 {
+    font-size: 29px;
+  }
+  .method {
+    gap: 5px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .method img {
+    width: 17px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .actions span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .recipe-layout {
+    display: block;
+  }
+  .ingredients {
+    margin-top: 26px;
+  }
+  .ingredient-header {
+    padding-bottom: 12px;
+  }
+  .ingredients li {
+    min-height: 60px;
+  }
+  .popular {
+    margin-top: 30px;
+    padding-top: 22px;
+  }
+  .popular-list {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 24px -5px 0;
+  }
+  .popular-list a {
+    font-size: 13px;
+    gap: 10px;
+    text-wrap: balance;
+  }
+  .popular-list a:nth-child(n + 5) {
+    display: none;
+  }
+  .popular-list img {
+    width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .title-row > img {
+    display: none;
+  }
+}
+
+.workbench.compact {
+  height: 36cqw;
+  justify-content: space-evenly;
+  padding-inline: 1cqw;
+}
+@media (max-width: 720px) {
+  .landscape {
+    background-position: left bottom;
+  }
+}
+@media (min-width: 721px) and (max-height: 860px) {
+  header .wrap {
+    height: 70px;
+  }
+  .search {
+    margin: 26px 0 28px;
+    height: 56px;
+  }
+  .title-row {
+    margin-bottom: 22px;
+  }
+  .popular {
+    margin-top: 34px;
+    padding-top: 22px;
+  }
+  .popular-list {
+    margin-top: 20px;
+  }
+}
