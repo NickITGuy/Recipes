@@ -16,6 +16,13 @@ export const Route = createFileRoute("/")({
         ? search.recipe
         : undefined,
   }),
+  head: async ({ match }) => {
+    const { item } = match.search
+    if (!item) return {}
+    const { byItem, itemNames } = await import("../catalog")
+    if (!byItem.has(item)) return {}
+    return { meta: [{ title: `CraftBook | ${itemNames[item]}` }] }
+  },
   component: Home,
 })
 
