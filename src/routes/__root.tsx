@@ -16,6 +16,12 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", href: "/items/grass_block.png" },
+      {
+        rel: "search",
+        type: "application/opensearchdescription+xml",
+        title: "CraftBook",
+        href: "/opensearch.xml",
+      },
       { rel: "stylesheet", href: styles },
     ],
   }),

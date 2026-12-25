@@ -63,9 +63,15 @@ export function Header({ saved }: { saved: string[] }) {
   )
 }
 
-export function RecipeSearch({ autoFocus }: { autoFocus: boolean }) {
+export function RecipeSearch({
+  autoFocus,
+  initialQuery,
+}: {
+  autoFocus: boolean
+  initialQuery: string
+}) {
   const navigate = useNavigate()
-  const [query, setQuery] = useState("")
+  const [query, setQuery] = useState(initialQuery)
   const [active, setActive] = useState(0)
   const input = useRef<HTMLInputElement>(null)
   const open = query.trim().length > 0

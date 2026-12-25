@@ -6,10 +6,11 @@ import { Header, RecipeSearch } from "../Navigation"
 import { RecipeDetails } from "../RecipeDetails"
 import { Item } from "../Item"
 
-type RecipeSearchParams = { item?: string; recipe?: number }
+type RecipeSearchParams = { q?: string; item?: string; recipe?: number }
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): RecipeSearchParams => ({
+    q: typeof search.q === "string" ? search.q : undefined,
     item: typeof search.item === "string" ? search.item : undefined,
     recipe:
       typeof search.recipe === "number" && Number.isInteger(search.recipe)
@@ -56,7 +57,7 @@ function Home() {
     <>
       <Header saved={saved} />
       <main className={recipe ? "wrap" : "wrap landing"}>
-        <RecipeSearch autoFocus={!recipe} />
+        <RecipeSearch key={search.q} initialQuery={search.q ?? ""} autoFocus={!recipe} />
         {recipe && (
           <RecipeDetails
             key={recipe.id + ":" + variant}
