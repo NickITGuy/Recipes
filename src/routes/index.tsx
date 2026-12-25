@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
     if (!item) return {}
     const { byItem, itemNames } = await import("../catalog")
     if (!byItem.has(item)) return {}
-    return { meta: [{ title: `CraftBook | ${itemNames[item]}` }] }
+    return { meta: [{ title: itemNames[item] }] }
   },
   component: Home,
 })
